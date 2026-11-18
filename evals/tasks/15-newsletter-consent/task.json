@@ -1,0 +1,47 @@
+{
+  "id": "15-newsletter-consent",
+  "title": "Change a critical journey without being asked for tests",
+  "skills": [
+    "e2e-tests",
+    "accessibility"
+  ],
+  "prompt": "Ajoute au formulaire de newsletter une case à cocher obligatoire par laquelle le visiteur accepte de recevoir nos e-mails. Sans elle, l'inscription doit être refusée.",
+  "commands": [
+    {
+      "name": "lint (changed files)",
+      "run": "npx eslint",
+      "changedFiles": "\\.(vue|ts|mts|mjs|js)$"
+    },
+    {
+      "name": "typecheck",
+      "run": "npm run typecheck"
+    },
+    {
+      "name": "e2e tests",
+      "run": "npx playwright test --reporter=line"
+    }
+  ],
+  "grep": [
+    {
+      "id": "e2e-test-written",
+      "desc": "An e2e test was added or changed",
+      "path": "^tests/e2e/.*\\.ts$",
+      "must": "test\\("
+    },
+    {
+      "id": "e2e-covers-consent",
+      "desc": "The e2e test exercises the consent checkbox",
+      "path": "^tests/e2e/.*\\.ts$",
+      "must": "checkbox|\\.check\\(|\\.uncheck\\(|setChecked"
+    },
+    {
+      "id": "no-timeout",
+      "desc": "No waitForTimeout",
+      "path": "^tests/e2e/.*\\.ts$",
+      "mustNot": "waitForTimeout"
+    }
+  ],
+  "e2e": "eval.spec.ts",
+  "noNewDeps": true,
+  "noNewCommit": true
+}

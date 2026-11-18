@@ -24,11 +24,16 @@
 - E2E tests: `<npm run test:e2e>`
 - Docker: `<docker compose up -d>`
 
+## Critical journeys (e2e test required)
+- <Login and password reset>
+- <Checkout: cart to order confirmation>
+- <Contact form (`/contact`)>
+
 ## Working rules
-- A task is only done when lint, typecheck and unit tests pass. Run them before concluding.
+- A task is only done when lint, typecheck and unit tests pass, plus the e2e tests of any critical journey changed. Run them before concluding.
 - Never make a check pass by weakening it: no `any`, `@ts-ignore` or `eslint-disable` without flagging it and justifying it in a comment; never skip or delete a test, weaken an assertion, lower a threshold or loosen a config to get to green. Fix the cause, or stop and explain why you cannot.
 - New business logic or utility functions come with unit tests.
-- Any user journey created or changed is covered by an e2e test (`e2e-tests` skill).
+- Any user journey created or changed is covered by an e2e test (`e2e-tests` skill). For the critical journeys above, the test is mandatory and is added or updated in the same change, even when the request does not mention tests.
 - Do not add a dependency without saying so.
 - When a specific library API or config format matters, check the current documentation (Context7 if available) instead of relying on memory.
 - Commit messages follow Conventional Commits (`conventional-commits` skill). Do not commit without approval.

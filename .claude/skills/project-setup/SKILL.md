@@ -17,7 +17,9 @@ Goal: a project has, from the start, linting, strict typing, unit tests, optiona
 ## 2. Questions (once, grouped)
 Ask with AskUserQuestion if available, otherwise in text:
 1. **GitHub Actions CI**: run lint, typecheck and unit tests on every push and pull request? (yes / no / later)
-2. **E2E tests in CI**: add them now, later, or not at all? (rely on the `e2e-tests` skill if yes)
+2. **E2E tests**:
+   - in CI: add them now, later, or not at all? (rely on the `e2e-tests` skill if yes)
+   - critical journeys, for which an e2e test is mandatory: propose a list from the routes, forms and server routes found in the survey (login, sign-up, checkout, contact form...) and let the developer adjust it.
 3. **Pre-commit checks** (Husky + lint-staged): yes or no?
 4. **Commit message check** (commitlint with Conventional Commits, see the `conventional-commits` skill): yes or no?
 5. **Languages**:
@@ -65,7 +67,7 @@ File `.github/workflows/ci.yml`:
 - commitlint with `@commitlint/config-conventional` on the `commit-msg` hook, if approved.
 
 ## 8. Project CLAUDE.md
-Create or complete `CLAUDE.md` at the root from this skill's `CLAUDE-template.md`. Fill in the project's real commands and the "Languages" section with the answers from step 2, remove irrelevant sections. If a CLAUDE.md exists, add only what is missing.
+Create or complete `CLAUDE.md` at the root from this skill's `CLAUDE-template.md`. Fill in the project's real commands, the "Languages" and "Critical journeys" sections with the answers from step 2, remove irrelevant sections. If a CLAUDE.md exists, add only what is missing.
 
 ## 9. Final check
 - Run `lint`, `typecheck` and `test`: everything must pass, or remaining issues must be listed.

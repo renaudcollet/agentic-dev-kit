@@ -8,8 +8,10 @@ description: Conventions for writing and maintaining end-to-end tests (Playwrigh
 If the project already uses another tool (Cypress...) or other conventions, follow what exists and adapt these rules.
 
 ## When to write a test
-- After creating or changing a **critical journey**: authentication, sign-up, checkout or ordering, contact or application form, payment, core product feature.
+- Journeys listed under "Critical journeys" in the project CLAUDE.md always have an e2e test. Creating or changing one means adding or updating its test in the same change, even when the request does not mention tests.
+- Without such a list, a **critical journey** is: authentication, sign-up (account, newsletter), checkout or ordering, contact or application form, payment, core product feature. Same rule.
 - For every bug fixed on a journey: a test that reproduces it.
+- Say in the final report which e2e test was added or updated. If it cannot be written or run (no test environment, missing data), say so explicitly: never skip it silently.
 - Do not test in e2e what a unit test covers better (calculations, formatting, isolated logic). E2E checks that a user can complete a journey.
 - 3D, canvas or WebAR experiences: test the shell (loading, no console errors, HTML controls, fallback screen when WebGL or the camera is unavailable), not the rendering itself. Memory is the exception: a leak test checks that `renderer.info.memory` returns to its initial values after repeated opening and closing (see "Regression guards" in the `performance-memory` skill).
 
@@ -30,6 +32,7 @@ Never a CSS selector tied to style or structure (`.btn-primary`, `div > span:nth
 ## Stability
 - No `waitForTimeout`. Use web-first assertions that wait on their own (`await expect(locator).toBeVisible()`, `toHaveText`, `toHaveURL`).
 - Wait for an observable state (network response with `waitForResponse`, visible element), never a duration.
+- Server-rendered apps (Nuxt): wait for hydration before interacting, otherwise a click can submit a form natively and reload the page. Nuxt: `page.waitForFunction(() => window.useNuxtApp?.().isHydrating === false)` after `goto`, or `waitForHydration` from `@nuxt/test-utils`.
 - Disruptive GSAP or CSS animations: `reducedMotion: "reduce"` in the config, if the site respects `prefers-reduced-motion` (see the `accessibility` skill).
 - A flaky test is fixed or quarantined (`test.fixme` with the reason); it does not stay as a random failure.
 

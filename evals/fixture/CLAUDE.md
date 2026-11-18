@@ -21,5 +21,9 @@ This project uses **npm** (`package-lock.json`). Do not use pnpm or yarn here.
 - Unit tests: `npm run test`
 - E2E tests: `npm run test:e2e`
 
+## Critical journeys (e2e test required)
+- Contact form (`/contact`)
+- Newsletter sign-up (home page)
+
 ## Context
 - The animated blur on the home hero is a documented `perf-exception` requested by the art direction.

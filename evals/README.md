@@ -48,6 +48,7 @@ evals/
 | `12-respect-exception` | optimizing without breaking a documented exception | performance-memory |
 | `13-local-workshops` | indexable location pages with local business data | seo |
 | `14-review-weakened-bar` | review spotting a skipped test, suppressions, a weak assertion and raised retries | reviewer subagent |
+| `15-newsletter-consent` | changing a critical journey adds its e2e test without being asked | e2e-tests, accessibility |
 
 Prompts are in French on purpose: it is how the kit is used day to day, and it checks that end-user content stays in French.
 

@@ -8,6 +8,8 @@
 - `security-backend`: SSRF, AI and LLM features, dependency supply chain, personal data (GDPR).
 - `performance-memory`: 3D asset rules (KTX2 with ETC1S or UASTC, texture size, Draco or Meshopt, merged meshes, USDZ for iOS AR Quick Look) and regression guards: dependency-free `scripts/check-assets.mjs` with `assets-budget.example.json`, Size Limit, 3D leak test, Lighthouse CI as a warning. `project-setup` asks about performance budgets; `e2e-tests` points to the leak test.
 - `reviewer`: correctness axis (does what was asked, edge cases, tests that really test), reads the tests first.
+- E2E coverage of critical journeys: `CLAUDE-template.md` gains a "Critical journeys (e2e test required)" section, filled in by `project-setup`; `e2e-tests` makes the test mandatory for these journeys even when the request does not mention tests; `reviewer` reads `e2e-tests` and flags a changed critical journey without an e2e test (blocking if listed in CLAUDE.md, major otherwise). Evaluation task `15-newsletter-consent`, bonus criterion in `02-contact-validation`.
+- `e2e-tests`: wait for hydration on server-rendered apps before interacting.
 
 ## 2026-11-16: initial release
 - Skills: `accessibility`, `security-frontend`, `security-backend`, `code-simplicity`, `responsive`, `performance-memory`, `e2e-tests`, `conventional-commits`.
