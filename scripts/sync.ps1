@@ -48,7 +48,16 @@ if (Test-Path $syncFile) {
   }
 }
 
-function Get-Hash([string]$path) { (Get-FileHash -Algorithm SHA256 -LiteralPath $path).Hash }
+# Text files are hashed with LF line endings, so a CRLF checkout (core.autocrlf=true)
+# is not mistaken for a local adaptation. Binary files (containing a NUL byte) are hashed as is.
+# Latin-1 maps each byte to one char, so the decode/encode round trip is lossless.
+$latin1 = [System.Text.Encoding]::GetEncoding(28591)
+function Get-Hash([string]$path) {
+  $text = $latin1.GetString([System.IO.File]::ReadAllBytes($path))
+  if (-not $text.Contains([char]0)) { $text = $text.Replace("`r`n", "`n") }
+  $stream = New-Object System.IO.MemoryStream (, $latin1.GetBytes($text))
+  try { (Get-FileHash -Algorithm SHA256 -InputStream $stream).Hash } finally { $stream.Dispose() }
+}
 
 function Test-Ignored([string]$rel) {
   foreach ($pattern in $ignored) {

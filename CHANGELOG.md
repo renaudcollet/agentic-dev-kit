@@ -12,6 +12,7 @@
 - `e2e-tests`: wait for hydration on server-rendered apps before interacting.
 - `performance-memory`: diagnosing a WebGL context lost on a single device (GPU driver bug, known PowerVR shadow map case, workaround by GPU family only when reproduced), logging context loss.
 - `sync.ps1`: the kit-internal `eval-grader` agent is no longer copied into projects (the exclusion missed the `.md` extension).
+- `sync.ps1`: text files are hashed with normalized line endings, so a CRLF checkout (`core.autocrlf=true`) is no longer treated as a locally adapted file. Hashes recorded by earlier syncs stay valid.
 
 ## 2026-11-16: initial release
 - Skills: `accessibility`, `security-frontend`, `security-backend`, `code-simplicity`, `responsive`, `performance-memory`, `e2e-tests`, `conventional-commits`.
