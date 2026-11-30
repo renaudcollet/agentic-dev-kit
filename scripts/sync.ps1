@@ -28,7 +28,7 @@ try { $kitVersion = (git -C $kitRoot rev-parse --short HEAD 2>$null) } catch {}
 if (-not $kitVersion) { $kitVersion = 'no-git' }
 
 # Kit files used only to run evaluations, never copied into a project
-$kitInternal = @('skills/run-evals', 'agents/eval-grader')
+$kitInternal = @('skills/run-evals', 'agents/eval-grader.md')
 
 # Paths ignored by the project
 $ignored = @()
