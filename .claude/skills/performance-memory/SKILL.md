@@ -45,7 +45,8 @@ Default rules, whether the animation is CSS, GSAP or vanilla JS (deviations poss
 ## Three.js / WebGL
 - **Dispose explicitly**: `geometry.dispose()`, `material.dispose()`, every material texture (`map`, `normalMap`, `roughnessMap`, `envMap`...) `.dispose()`, `renderTarget.dispose()`, `controls.dispose()`, post-processing passes, then `renderer.dispose()`. Walk the scene with `traverse` so nothing is missed.
 - When the canvas is removed for good: `renderer.forceContextLoss()` to free the context (browsers limit the number of active WebGL contexts).
-- Handle `webglcontextlost` / `webglcontextrestored`, common on mobile.
+- Handle `webglcontextlost` / `webglcontextrestored`, common on mobile. Log the loss: it can show up as an unrelated symptom (a video on the page that stops, a frozen canvas).
+- **Context lost on a single device**: suspect a GPU driver bug on one specific feature. Known case (observed November 2026, may be fixed by a driver update since): PowerVR GPUs (Google Pixel 10) lose the context as soon as a shadow map is used, whatever its type. Not a default rule: apply only when the problem is reproduced. Confirm by disabling the suspected feature, then disable it for that GPU family only, detected with `WEBGL_debug_renderer_info` (`UNMASKED_RENDERER_WEBGL`, fallback `gl.RENDERER`) rather than the user agent, with a comment giving the device and the date so the workaround can be removed later.
 - Check: `renderer.info.memory` (geometries, textures) and `renderer.info.render` (draw calls, triangles) must return to their initial values after unmount.
 - **Textures**: GPU memory is roughly width × height × 4 bytes, +33% with mipmaps. A 4096² texture weighs about 85 MB. Size to the real need, compress to KTX2/Basis (`KTX2Loader`), reuse rather than reload.
 - **Geometries**: Draco or Meshopt for GLB, `InstancedMesh` for repeated objects, `BufferGeometryUtils.mergeGeometries` for static objects, LOD for large scenes.
