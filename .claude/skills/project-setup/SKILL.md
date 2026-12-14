@@ -1,17 +1,17 @@
 ---
 name: project-setup
-description: Sets up the quality baseline of a new project, or of a project that lacks one (linting, formatting, strict TypeScript, unit tests, GitHub Actions CI, commit conventions, CLAUDE.md). Run with /project-setup.
+description: Sets up the quality baseline of a new project, or of a project that lacks one (linting, formatting, strict TypeScript, unit tests, GitHub Actions CI, error monitoring, commit conventions, README, CLAUDE.md). Run with /project-setup.
 disable-model-invocation: true
 ---
 
 # Project quality baseline
 
-Goal: a project has, from the start, linting, strict typing, unit tests, optional CI, commit conventions and an up-to-date CLAUDE.md. Work step by step and show what is being done.
+Goal: a project has, from the start, linting, strict typing, unit tests, optional CI, commit conventions, a useful README and an up-to-date CLAUDE.md. Work step by step and show what is being done.
 
 ## 1. Survey (change nothing)
 - Identify the stack: `package.json`, `nuxt.config.*`, `vite.config.*`, `composer.json`, `artisan`, `docker-compose.yml`.
 - Package manager: `package-lock.json`, `pnpm-lock.yaml` or `yarn.lock`. Use the project's one.
-- What already exists: ESLint/Prettier config, `tsconfig.json`, tests, `.github/workflows/`, `CLAUDE.md`, Git hooks, commitlint.
+- What already exists: ESLint/Prettier config, `tsconfig.json`, tests, `.github/workflows/`, `README.md`, `CLAUDE.md`, Git hooks, commitlint, error monitoring.
 - Present a short summary: what is in place, what is missing, what will be proposed.
 
 ## 2. Questions (once, grouped)
@@ -27,7 +27,8 @@ Ask with AskUserQuestion if available, otherwise in text:
    - language of code comments and documentation (English by default, unless the agency or client imposes another).
    Code identifiers and commit messages stay in English unless the repository's conventions say otherwise.
 6. **Performance budgets** (recommended for long-lived projects and anything with 3D): asset budget, JS bundle budget, 3D leak test, Lighthouse CI as a warning (see "Regression guards" in the `performance-memory` skill). For a short campaign, usually not worth it. Thresholds for the asset budget: textures 2048 or 1024 (mobile, WebAR), USDZ required or not.
-7. **Agency or client repository**: are there imposed conventions to follow? If so, they take priority.
+7. **Error monitoring in production** (yes / no / later): recommended for a long-lived site, a shop or anything with accounts; usually not worth it for a short campaign, a prototype or a technical test. If yes: which tool, whose account (client or developer), and where the data is hosted.
+8. **Agency or client repository**: are there imposed conventions to follow? If so, they take priority.
 Do not ask a question whose answer is obvious from the project.
 
 ## 3. Linting and formatting
@@ -66,11 +67,28 @@ File `.github/workflows/ci.yml`:
 - Husky + lint-staged: lint and format staged files only. Typecheck and tests stay in CI to keep commits fast.
 - commitlint with `@commitlint/config-conventional` on the `commit-msg` hook, if approved.
 
-## 8. Project CLAUDE.md
+## 8. Error monitoring (if approved)
+- Official SDK of the chosen tool for the stack (Vue, Nuxt with its server side, Laravel), set up from its current documentation.
+- Enabled in production only, with the environment and release version on each report. Errors caught by an error boundary are reported too.
+- Source maps uploaded during the build and not served publicly. The upload token is a secret: CI variable, never in the repository nor in client code.
+- Personal data: no form content, token, cookie or IP address in the reports; session replay off unless requested. Tell the developer what the privacy policy must mention.
+- Loading cost: see `web-performance`. Domain to allow in the CSP: see `security-frontend`.
+- Check with a test error in a production build, then remove it. If there is no account yet, say that this check is still to do.
+
+## 9. README
+Create `README.md` at the root, or add what is missing to the existing one without rewriting it, in the documentation language from step 2. A scaffold's default README is replaced.
+- **Overview**: what the project does, in one or two sentences.
+- **Getting started**: Node version, install, run, test and build commands, environment variables (names and purpose, never values; `.env.example` if there are any).
+- **Architecture**: main folders, rendering mode, link to `docs/decisions/` if it exists.
+- **Production**: hosting, deployment, caching, error monitoring, known limits.
+
+Write only what can be checked in the project or was said by the developer. No empty section, no planned feature presented as done; list what remains to be filled in (features, deployment) in the final summary.
+
+## 10. Project CLAUDE.md
 Create or complete `CLAUDE.md` at the root from this skill's `CLAUDE-template.md`. Fill in the project's real commands, the "Languages" and "Critical journeys" sections with the answers from step 2, remove irrelevant sections. If a CLAUDE.md exists, add only what is missing.
 
-## 9. Final check
-- Run `lint`, `typecheck` and `test`: everything must pass, or remaining issues must be listed.
+## 11. Final check
+- Run `lint`, `typecheck` and `test`: everything must pass, or remaining issues must be listed. The README commands exist and work.
 - Summary: files created or changed, packages added, available commands, what is left to do.
 - Do not commit without approval. When approved, use a Conventional Commit (for example `chore: set up linting, strict typing and unit tests`).
 

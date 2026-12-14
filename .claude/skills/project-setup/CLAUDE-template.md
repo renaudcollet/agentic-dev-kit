@@ -44,4 +44,5 @@
 
 ## Context
 - <CI: GitHub Actions on push and PR / no CI>
+- <Error monitoring: tool and what is excluded from reports / none>
 - <Project-wide deliberate exceptions (perf-exception, a11y-exception...), if any>
