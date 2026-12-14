@@ -49,6 +49,7 @@ If styles or layout components changed and the Playwright tools respond, apply t
 - If an axis is fine, say so in one line.
 - Deviations marked `perf-exception:`, `a11y-exception:`, `responsive-exception:`, `simplicity-exception:` or `security-exception:` are deliberate choices: do not classify them as errors. Only check that the justification is present and that the conditions of the matching skill are met (contained cost for performance, non-negotiable baseline for accessibility, clean behaviour outside the target for responsive, local complexity for simplicity, restricted scope for security). List them separately in a "Deliberate exceptions" section.
 - An undocumented deviation is still an issue, to be documented or fixed at the developer's choice.
+- If `docs/decisions/` exists, read the records related to the change. Do not contest an accepted decision; report code that contradicts one, or a "Reconsider if" condition that is now met.
 - No exception is allowed for back-end security: any deviation there is an issue.
 - Write the report in the language the developer uses.
 

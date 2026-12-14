@@ -35,6 +35,7 @@
 - New business logic or utility functions come with unit tests.
 - Any user journey created or changed is covered by an e2e test (`e2e-tests` skill). For the critical journeys above, the test is mandatory and is added or updated in the same change, even when the request does not mention tests.
 - Do not add a dependency without saying so.
+- Architecture decisions are recorded in `docs/decisions/`: read the related ones before changing the architecture, and flag any change that contradicts one.
 - When a specific library API or config format matters, check the current documentation (Context7 if available) instead of relying on memory.
 - Commit messages follow Conventional Commits (`conventional-commits` skill). Do not commit without approval.
 

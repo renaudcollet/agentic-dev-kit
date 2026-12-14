@@ -16,6 +16,7 @@
 - `accessibility`: RGAA and legal obligations (accessibility statement, footer mention), missing WCAG 2.2 criteria (focus not obscured, dragging alternative, redundant entry, accessible authentication, consistent help), pause on moving content, reflow at 320 px, text spacing, tables and links, audit procedure. New `a11y-auditor` subagent for whole-page audits in a browser. `clarify-brief` asks about the legal obligation.
 - `sync.ps1`: text files are hashed with normalized line endings, so a CRLF checkout (`core.autocrlf=true`) is no longer treated as a locally adapted file. Hashes recorded by earlier syncs stay valid.
 - Skill `data-state`, for Vue alone and Nuxt: where state lives, fetching and stale responses, retries, optimistic updates with rollback, browser persistence, URL state, loading, empty and error states. `reviewer` reads it. `web-performance` and `seo` gain the Vue-without-Nuxt equivalents of their Nuxt rules.
+- Manual skill `decision`: compares the options for one technical choice and records it in `docs/decisions/`. `reviewer` and `CLAUDE-template.md` take these records into account.
 
 ## 2026-11-16: initial release
 - Skills: `accessibility`, `security-frontend`, `security-backend`, `code-simplicity`, `responsive`, `performance-memory`, `e2e-tests`, `conventional-commits`.
