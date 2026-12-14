@@ -37,7 +37,7 @@ Les skills n'ont pas de modèle imposé : elles utilisent celui de la session.
 |---|---|
 | `clarify-brief` | `/clarify-brief` : transforme un brief client ou agence en brief clarifié avant de coder. Pose une question à la fois avec une réponse recommandée, sépare les décisions du développeur des questions pour le client, écrit `docs/brief.md` (décisions, hypothèses, questions client prêtes à envoyer, hors périmètre, risques). |
 | `decision` | `/decision <sujet>` : compare les options d'un choix technique, laisse le développeur trancher et consigne le choix dans `docs/decisions/` (contexte, options, inconvénients acceptés, quand le revoir). Le `reviewer` lit ces notes. |
-| `project-setup` | `/project-setup` : lint, formatage, TypeScript strict, tests unitaires, CI GitHub Actions, budgets de performance, suivi des erreurs, vérifications avant commit et des messages de commit (sur demande), `README.md` du projet, `CLAUDE.md` du projet à partir de `CLAUDE-template.md`. |
+| `project-setup` | `/project-setup` : version de Node fixée (`.nvmrc`), lint, formatage, TypeScript strict, tests unitaires, CI GitHub Actions, budgets de performance, suivi des erreurs, vérifications avant commit et des messages de commit (sur demande), `README.md` du projet, `CLAUDE.md` du projet à partir de `CLAUDE-template.md`. |
 
 Les skills manuelles ne se déclenchent jamais seules.
 

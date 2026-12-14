@@ -4,6 +4,7 @@
 
 ## Stack
 - <Nuxt / Vue / vanilla JS / Laravel...>, strict TypeScript
+- Node <version>, pinned in <`.nvmrc`>
 - <Database, services: Supabase, PostgreSQL + Prisma...>
 - <Specifics: Three.js, GSAP, WebAR...>
 
