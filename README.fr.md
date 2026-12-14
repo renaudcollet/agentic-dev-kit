@@ -51,6 +51,11 @@ Les skills manuelles ne se déclenchent jamais seules.
 
 Les sous-agents diagnostiquent ; l'agent principal corrige, après validation.
 
+Les modèles ci-dessus sont des valeurs par défaut, fixées dans le champ `model:` de chaque agent. Pour en utiliser un autre :
+- **pour un seul lancement** : le demander, par exemple « lance `perf-profiler` avec Sonnet » pour un simple relevé Lighthouse ;
+- **pour un projet** : changer `model:` dans le dossier `.claude/agents/` du projet (`haiku`, `sonnet`, `opus`, `fable`, un identifiant complet de modèle, ou `inherit` pour celui de la session). `sync.ps1` considère alors le fichier comme adapté et ne le met plus à jour ;
+- **pour le kit** : comparer d'abord les deux modèles sur le même travail. Le `reviewer` est le dernier contrôle avant commit : c'est le dernier dont il faut baisser le modèle.
+
 ### Maintenance du kit (utilisés dans ce dépôt uniquement, jamais copiés dans les projets)
 | Élément | Rôle |
 |---|---|
@@ -104,7 +109,7 @@ Sur un dépôt d'agence ou de client, demander avant de committer le dossier `.c
 
 Copier le contenu de `templates/CLAUDE-personal.md` dans `~/.claude/CLAUDE.md` : il fait proposer `/project-setup` à chaque nouveau projet.
 
-Ne pas définir la variable `CLAUDE_CODE_SUBAGENT_MODEL` : elle écraserait le modèle de chaque sous-agent.
+Ne pas définir `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` : les modèles choisis pour chaque sous-agent seraient ignorés. `CLAUDE_CODE_SUBAGENT_MODEL` seule ne s'applique qu'aux sous-agents sans champ `model:`.
 
 ## Serveurs MCP
 

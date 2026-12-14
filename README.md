@@ -51,6 +51,11 @@ Manual skills never trigger on their own.
 
 Subagents diagnose; the main agent fixes, after the developer's approval.
 
+The models above are defaults, set in each agent's `model:` field. To use another one:
+- **for one run**: ask for it, for example "run `perf-profiler` with Sonnet" for a simple Lighthouse reading;
+- **for one project**: change `model:` in the project's `.claude/agents/` (`haiku`, `sonnet`, `opus`, `fable`, a full model ID, or `inherit` for the session's model). `sync.ps1` then treats the file as adapted and stops updating it;
+- **for the kit**: compare both models on the same work first. `reviewer` is the last check before a commit: lower its model last.
+
 ### Kit maintenance (used in this repository only, never copied into projects)
 | Item | Role |
 |---|---|
@@ -104,7 +109,7 @@ On an agency or client repository, ask before committing the `.claude/` folder. 
 
 Copy the content of `templates/CLAUDE-personal.md` into `~/.claude/CLAUDE.md`: it makes the agent suggest `/project-setup` for every new project.
 
-Do not set the `CLAUDE_CODE_SUBAGENT_MODEL` environment variable: it would override each subagent's model.
+Do not set `CLAUDE_CODE_SUBAGENT_MODEL_FORCE`: the models chosen for each subagent would be ignored. `CLAUDE_CODE_SUBAGENT_MODEL` alone only applies to subagents without a `model:` field.
 
 ## MCP servers
 
