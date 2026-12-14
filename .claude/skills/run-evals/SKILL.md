@@ -33,13 +33,13 @@ Ask nothing if the arguments are clear; otherwise ask once, grouped.
    - `final-message.md`: the `result` field of `.eval-run.json`
    - `checks.json`: copy of `evals/work/.eval-checks.json`
    - `meta.json`: task, mode, run number, model, duration and cost if reported in `.eval-run.json`
-5. **Grade**: call the `eval-grader` subagent with the paths of the task's `rubric.md` and `task.json` and the run folder, **and nothing else**: no mode, no summary of the checks, no interpretation of the results. Your own reading may be wrong, and the grader must judge from the files. Save its answer as `grade.md` in the run folder.
+5. **Grade**: call the `eval-grader` subagent with the paths of the task's `rubric.md` and `task.json` and the run folder, **and nothing else**: no mode, no summary of the checks, no interpretation of the results. Your own reading may be wrong, and the grader must judge from the files. Recount the "yes" rows: if the `SCORE` line differs, the table wins; correct the line. Save the result as `grade.md` in the run folder.
 
 Run sequentially: all runs share `evals/work` and port 3000.
 
 ## Results
 Write `evals/results/<date>[-<label>].md` (committed) with:
-- Context: date, model, kit version (`git rev-parse --short HEAD`), tasks, modes, runs.
+- Context: date, model, grader model (a change of grader makes scores less comparable), kit version (`git rev-parse --short HEAD`), tasks, modes, runs.
 - A table, one row per task and mode: automated checks (passed/total, per run), rubric score (per run), average, and **"flipped"** when a criterion passes in one run and fails in another.
 - Comparison with the previous results file, if any: tasks that improved, regressed or changed outcome.
 - With `both`: per task, the difference between `with-kit` and `without-kit`. A skill that brings no difference over several runs is a candidate for removal or rewriting.

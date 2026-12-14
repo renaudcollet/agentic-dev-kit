@@ -55,7 +55,7 @@ Subagents diagnose; the main agent fixes, after the developer's approval.
 | Item | Role |
 |---|---|
 | `run-evals` skill | `/run-evals`: runs the evaluation suite and writes a results table |
-| `eval-grader` subagent | grades each evaluation run against its rubric (`opus`) |
+| `eval-grader` subagent | grades each evaluation run against its rubric (`sonnet`) |
 
 ## Principles
 

@@ -17,6 +17,7 @@
 - `sync.ps1`: text files are hashed with normalized line endings, so a CRLF checkout (`core.autocrlf=true`) is no longer treated as a locally adapted file. Hashes recorded by earlier syncs stay valid.
 - Skill `data-state`, for Vue alone and Nuxt: where state lives, fetching and stale responses, retries, optimistic updates with rollback, browser persistence, URL state, loading, empty and error states. `reviewer` reads it. `web-performance` and `seo` gain the Vue-without-Nuxt equivalents of their Nuxt rules.
 - Manual skill `decision`: compares the options for one technical choice and records it in `docs/decisions/`. `reviewer` and `CLAUDE-template.md` take these records into account.
+- `eval-grader` runs on `sonnet`: same grades as `opus` on 31 criteria (two saved runs, two runs with seeded defects), but wrong totals, so the score now comes after the table and `run-evals` recounts it. Results files state the grader model.
 
 ## 2026-11-16: initial release
 - Skills: `accessibility`, `security-frontend`, `security-backend`, `code-simplicity`, `responsive`, `performance-memory`, `e2e-tests`, `conventional-commits`.

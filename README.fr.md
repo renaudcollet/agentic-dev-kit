@@ -55,7 +55,7 @@ Les sous-agents diagnostiquent ; l'agent principal corrige, après validation.
 | Élément | Rôle |
 |---|---|
 | skill `run-evals` | `/run-evals` : lance la suite d'évaluations et produit un tableau de résultats |
-| sous-agent `eval-grader` | note chaque essai d'évaluation selon sa grille (`opus`) |
+| sous-agent `eval-grader` | note chaque essai d'évaluation selon sa grille (`sonnet`) |
 
 ## Principes
 
