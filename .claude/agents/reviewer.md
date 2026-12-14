@@ -26,7 +26,8 @@ Before reviewing, read the project skills that apply to the files concerned:
 - `.claude/skills/security-backend/SKILL.md`: server routes, database, policies, Docker, CI
 - `.claude/skills/responsive/SKILL.md`: CSS and layout
 - `.claude/skills/code-simplicity/SKILL.md`: all code
-- `.claude/skills/performance-memory/SKILL.md`: WebGL/Three.js, GSAP, Canvas, Phaser, WebAR, long lists, asset loading (above all, check that every resource created is destroyed on unmount; for real measurements, recommend the `perf-profiler` subagent)
+- `.claude/skills/web-performance/SKILL.md`: pages, images and media, fonts, third-party scripts, new dependencies, rendering mode and cache headers
+- `.claude/skills/performance-memory/SKILL.md`: WebGL/Three.js, GSAP, Canvas, Phaser, WebAR, long lists, 3D asset loading (above all, check that every resource created is destroyed on unmount; for real measurements, recommend the `perf-profiler` subagent)
 - `.claude/skills/e2e-tests/SKILL.md`: user journeys (pages, forms, server routes they call) and e2e tests
 - `.claude/skills/conventional-commits/SKILL.md`: for the proposed commit message
 

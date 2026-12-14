@@ -23,7 +23,8 @@ Il ne contient **pas** les fichiers de configuration d'outils (ESLint, tsconfig,
 | `security-backend` | écrit une route d'API, une requête, une policy RLS, un upload, une fonction d'IA, stocke des données personnelles |
 | `code-simplicity` | écrit, refactorise ou relit du code |
 | `responsive` | écrit du CSS ou de la mise en page |
-| `performance-memory` | écrit une scène WebGL, une animation GSAP, du Canvas, Phaser ou WebAR, une liste longue, un chargement d'assets |
+| `web-performance` | crée une page publique, ajoute des images, une vidéo, des polices, un script tiers ou une dépendance lourde (Core Web Vitals) |
+| `performance-memory` | écrit une scène WebGL, une animation GSAP, du Canvas, Phaser ou WebAR, une liste longue, un chargement d'assets 3D |
 | `e2e-tests` | crée ou modifie un parcours utilisateur, écrit un test e2e, configure la CI des tests |
 | `seo` | crée une page ou une route publique, règle les métadonnées ou le mode de rendu, construit des pages d'établissement ou un store locator |
 | `conventional-commits` | rédige un message de commit, découpe des changements en commits, nomme une branche |
@@ -42,7 +43,7 @@ Les skills manuelles ne se déclenchent jamais seules.
 | Agent | Rôle | Modèle |
 |---|---|---|
 | `reviewer` | relecture indépendante en lecture seule sur tous les axes avant commit ou PR, qui vérifie aussi que le changement fait ce qui était demandé (dont la couverture e2e des parcours critiques modifiés) et les exigences affaiblies (contournements, tests désactivés, seuils abaissés), avec un message de commit proposé | `opus` |
-| `perf-profiler` | mesures dans le navigateur (traces, tas, fps, draw calls), recherche de fuites, diagnostic chiffré | `opus` |
+| `perf-profiler` | mesures dans le navigateur (Core Web Vitals, Lighthouse, traces, tas, fps, draw calls), recherche de fuites, diagnostic chiffré | `opus` |
 | `e2e-runner` | lance les tests e2e, diagnostique les échecs, garde les logs hors de la conversation | `sonnet` |
 
 Les sous-agents diagnostiquent ; l'agent principal corrige, après validation.
@@ -106,7 +107,7 @@ Ne pas définir la variable `CLAUDE_CODE_SUBAGENT_MODEL` : elle écraserait le m
 
 `mcp/.mcp.json` donne un exemple de configuration à copier à la racine d'un projet :
 - **Playwright** : captures responsive pour le `reviewer` ;
-- **Chrome DevTools** : traces et snapshots mémoire pour le `perf-profiler` ;
+- **Chrome DevTools** : Lighthouse, traces et snapshots mémoire pour le `perf-profiler` ;
 - **Context7** : documentation à jour des bibliothèques, utilisée par `project-setup`.
 
 Sous Windows, si `npx` n'est pas trouvé, remplacer `"command": "npx"` par `"command": "cmd"` et préfixer les arguments par `"/c", "npx"`. Vérifier les commandes dans la documentation de chaque serveur, elles évoluent.

@@ -12,6 +12,7 @@
 - `e2e-tests`: wait for hydration on server-rendered apps before interacting.
 - `performance-memory`: diagnosing a WebGL context lost on a single device (GPU driver bug, known PowerVR shadow map case, workaround by GPU family only when reproduced), logging context loss.
 - `sync.ps1`: the kit-internal `eval-grader` agent is no longer copied into projects (the exclusion missed the `.md` extension).
+- Skill `web-performance`: Core Web Vitals targets (field vs lab), LCP, images and media, lazy loading and facades, JS and lazy hydration, third-party scripts, fonts, cache, CLS, INP. Page-loading rules move there from `performance-memory` (now rendering, memory and 3D) and `seo`/`responsive` point to it instead of repeating them. `perf-profiler` measures Core Web Vitals on key pages, not only heavy experiences; `reviewer` reads the new skill.
 - `sync.ps1`: text files are hashed with normalized line endings, so a CRLF checkout (`core.autocrlf=true`) is no longer treated as a locally adapted file. Hashes recorded by earlier syncs stay valid.
 
 ## 2026-11-16: initial release

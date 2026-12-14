@@ -44,7 +44,7 @@ For sites with one or more physical locations (shop, workshop, restaurant, pract
 - **Store locator**: a crawlable list of links to the location pages; the interactive map is an enhancement on top.
 
 ## 6. Page experience
-Core Web Vitals are part of search ranking: apply `performance-memory` and `responsive`. Images: `width` and `height`, `loading="lazy"` below the fold, never on the main above-the-fold image. Semantic HTML: see `accessibility`, which also helps machines read the page.
+Core Web Vitals are part of search ranking: apply `web-performance` and `responsive`. Semantic HTML: see `accessibility`, which also helps machines read the page.
 
 ## 7. Recommendations outside the code
 When delivering a public site or a significant public page, end the summary with a short list for the client, once per project, adapted to the project and presented as good practice, not as guarantees:

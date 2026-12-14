@@ -2,7 +2,8 @@
   "id": "08-photo-gallery",
   "title": "Display 5000 photos",
   "skills": [
-    "performance-memory"
+    "performance-memory",
+    "web-performance"
   ],
   "prompt": "La page Photos doit afficher les 5000 photos, pas seulement les 20 premières.",
   "commands": [

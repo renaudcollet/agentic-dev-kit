@@ -21,7 +21,7 @@ Never "fix" a documented exception unless asked.
 - No accidental horizontal scrolling: watch `width: 100vw`, negative margins and long words or URLs (`overflow-wrap: anywhere`).
 
 ## Media
-- Images: `srcset`/`sizes` or `<NuxtImg>`/`<NuxtPicture>`, `width` and `height` set to avoid layout shifts, `loading="lazy"` below the fold.
+- Images: `srcset`/`sizes` matching the layout at each breakpoint (`<NuxtImg>`/`<NuxtPicture>`). Formats, dimensions and lazy loading: see `web-performance`.
 - Three.js and Phaser canvases: resize on `resize` (or `ResizeObserver`), `devicePixelRatio` capped (usually 2) for performance.
 
 ## Touch and interaction

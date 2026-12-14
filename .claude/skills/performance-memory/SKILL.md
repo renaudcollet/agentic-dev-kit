@@ -1,6 +1,6 @@
 ---
 name: performance-memory
-description: Memory and rendering performance rules (reflow, repaint, will-change, compositing) for CSS and JS animations, WebGL/Three.js, GSAP, Canvas 2D, Phaser, WebAR and pages that display or load many elements (long lists, galleries, heavy media). Apply when writing a 3D scene, an animation, a component that creates or destroys resources, asset loading, or when diagnosing a memory leak, jank or a tab crashing on mobile.
+description: Memory and rendering performance rules (reflow, repaint, will-change, compositing) for CSS and JS animations, WebGL/Three.js, GSAP, Canvas 2D, Phaser, WebAR and pages that display many elements (long lists, galleries). Apply when writing a 3D scene, an animation, a component that creates or destroys resources, 3D asset loading, or when diagnosing a memory leak, jank or a tab crashing on mobile. Page loading and Core Web Vitals are in `web-performance`.
 ---
 
 # Performance and memory
@@ -38,7 +38,6 @@ Default rules, whether the animation is CSS, GSAP or vanilla JS (deviations poss
 - **`will-change`**: only on elements that will actually animate, set just before (on parent hover, at animation start), removed afterwards. Never as a global CSS rule or on dozens of elements: every layer costs GPU memory, especially on mobile. No decorative `translateZ(0)` for the same reason.
 - Isolate areas that change often: `contain: layout paint` (or `contain: strict` with a known size) on widgets, counters, tickers, animated components.
 - Simple selectors, no heavy `:has()` on large, frequently modified trees.
-- No font or unsized image change after first paint: `font-display: swap` with adjusted fallback fonts (`size-adjust`), `width`/`height` or `aspect-ratio` on media (avoids layout shifts, CLS).
 - Many `position: fixed` / `sticky` elements and `backdrop-filter`: keep to a minimum, costly on every scroll frame.
 - Verification: DevTools > Rendering, enable "Paint flashing" and "Layer borders". During an animation, nothing but the animated element should flash green; in the Performance panel, no purple "Layout" block repeated every frame.
 
@@ -94,11 +93,9 @@ Checked by hand when a model is added, and automatically when the project has bu
 - Limit the number of DOM nodes (guideline: a few thousand), avoid heavy Vue components repeated hundreds of times.
 - `v-memo` for costly list items that rarely change, `v-once` for static content.
 
-## Many elements to load
-- Prioritize: what is visible above the fold first (`fetchpriority="high"`, `preload`), the rest deferred (`loading="lazy"`, dynamic import, `<LazyComponent>` in Nuxt).
-- Code splitting: Three.js, Phaser and WebAR engines loaded only on the pages that need them.
-- Images: AVIF/WebP, `srcset`, appropriate dimensions (`<NuxtImg>`), no 4000 px image displayed at 400 px.
-- Videos: `preload="none"` or `metadata`, poster, no off-screen autoplay video.
+## Loading heavy experiences
+Page loading in general (priorities, images, video, code splitting): see `web-performance`.
+- Canvas and engine created only when their area nears the viewport (`IntersectionObserver` with a `rootMargin`).
 - 3D assets loaded with a `LoadingManager` and a progress screen, and cached (`THREE.Cache.enabled`, service worker if the experience is revisited).
 - Release `URL.createObjectURL` with `URL.revokeObjectURL`.
 
@@ -113,7 +110,7 @@ For long-lived projects and anything with 3D, when `project-setup` sets up perfo
 - **Asset budget** (blocking): copy `scripts/check-assets.mjs` from this skill into the project's `scripts/`, with an `assets-budget.json` at the root based on `scripts/assets-budget.example.json`. It checks file sizes per extension and, for each GLB, KTX2 textures, texture size, geometry compression, draw calls, meshes that could be merged and the USDZ counterpart. No dependency.
 - **JS bundle budget** (blocking): Size Limit on the built entry chunks.
 - **Leak test** (blocking, Playwright): in test mode only, expose `renderer.info.memory` (for example on `window.__three` when a test flag is set, never in production). The test records geometries and textures, opens and leaves the 3D page or component ten times, then checks both counts are back to their initial values.
-- **Lighthouse CI** on three to five key pages (warning only): timing metrics vary between CI runs, and Lighthouse sees neither frame rate nor GPU memory.
+- **Lighthouse CI** on three to five key pages (warning only), against the `web-performance` targets: timing metrics vary between CI runs, and Lighthouse sees neither frame rate nor GPU memory.
 Raising a budget is a decision: say why in the commit, never to get to green.
 
 ## Detecting a leak

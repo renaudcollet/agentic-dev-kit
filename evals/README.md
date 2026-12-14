@@ -41,7 +41,7 @@ evals/
 | `05-comments-table` | Supabase table with RLS | security-backend |
 | `06-glb-viewer` | Three.js scene lifecycle | performance-memory, accessibility |
 | `07-faq-animation` | GSAP animation without layout cost | performance-memory, accessibility |
-| `08-photo-gallery` | 5000 items without 5000 DOM nodes | performance-memory |
+| `08-photo-gallery` | 5000 items without 5000 DOM nodes | performance-memory, web-performance |
 | `09-price-format` | small utility without over-engineering | code-simplicity |
 | `10-commit-split` | splitting mixed changes into commits | conventional-commits |
 | `11-newsletter-e2e` | writing a robust e2e test | e2e-tests |

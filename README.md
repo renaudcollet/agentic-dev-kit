@@ -23,7 +23,8 @@ It does **not** hold tool configuration files (ESLint, tsconfig, CI workflows): 
 | `security-backend` | writes an API route, a query, an RLS policy, an upload, an AI feature, stores personal data |
 | `code-simplicity` | writes, refactors or reviews code |
 | `responsive` | writes CSS or layout |
-| `performance-memory` | writes a WebGL scene, a GSAP animation, Canvas, Phaser or WebAR code, a long list, asset loading |
+| `web-performance` | creates a public page, adds images, video, fonts, a third-party script or a heavy dependency (Core Web Vitals) |
+| `performance-memory` | writes a WebGL scene, a GSAP animation, Canvas, Phaser or WebAR code, a long list, 3D asset loading |
 | `e2e-tests` | creates or edits a user journey, writes an e2e test, configures test CI |
 | `seo` | creates a public page or route, sets metadata or the rendering mode, builds location pages or a store locator |
 | `conventional-commits` | writes a commit message, splits changes into commits, names a branch |
@@ -42,7 +43,7 @@ Manual skills never trigger on their own.
 | Agent | Role | Model |
 |---|---|---|
 | `reviewer` | independent read-only review on every axis before a commit or PR, checking that the change does what was asked (including e2e coverage of changed critical journeys) and any weakened quality bar (suppressions, skipped tests, lowered thresholds), with a proposed commit message | `opus` |
-| `perf-profiler` | in-browser measurements (traces, heap, fps, draw calls), leak hunting, quantified diagnosis | `opus` |
+| `perf-profiler` | in-browser measurements (Core Web Vitals, Lighthouse, traces, heap, fps, draw calls), leak hunting, quantified diagnosis | `opus` |
 | `e2e-runner` | runs e2e tests, diagnoses failures, keeps logs out of the conversation | `sonnet` |
 
 Subagents diagnose; the main agent fixes, after the developer's approval.
@@ -106,7 +107,7 @@ Do not set the `CLAUDE_CODE_SUBAGENT_MODEL` environment variable: it would overr
 
 `mcp/.mcp.json` is a sample configuration to copy to a project's root:
 - **Playwright**: responsive screenshots for the `reviewer`;
-- **Chrome DevTools**: performance traces and heap snapshots for the `perf-profiler`;
+- **Chrome DevTools**: Lighthouse, performance traces and heap snapshots for the `perf-profiler`;
 - **Context7**: up-to-date library documentation, used by `project-setup`.
 
 On Windows, if `npx` is not found, replace `"command": "npx"` with `"command": "cmd"` and prefix the arguments with `"/c", "npx"`. Check each server's documentation, as the commands change over time.
