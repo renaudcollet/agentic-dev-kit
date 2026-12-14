@@ -22,6 +22,7 @@ It does **not** hold tool configuration files (ESLint, tsconfig, CI workflows): 
 | `security-frontend` | renders external content, handles client-side auth, adds a dependency |
 | `security-backend` | writes an API route, a query, an RLS policy, an upload, an AI feature, stores personal data |
 | `code-simplicity` | writes, refactors or reviews code |
+| `data-state` | fetches or mutates data, builds a cart, a search or filters, persists state in the browser, handles network errors (Vue and Nuxt) |
 | `responsive` | writes CSS or layout |
 | `web-performance` | creates a public page, adds images, video, fonts, a third-party script or a heavy dependency (Core Web Vitals) |
 | `performance-memory` | writes a WebGL scene, a GSAP animation, Canvas, Phaser or WebAR code, a long list, 3D asset loading |

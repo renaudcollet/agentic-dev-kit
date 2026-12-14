@@ -22,6 +22,7 @@ Il ne contient **pas** les fichiers de configuration d'outils (ESLint, tsconfig,
 | `security-frontend` | affiche du contenu externe, gère l'authentification côté client, ajoute une dépendance |
 | `security-backend` | écrit une route d'API, une requête, une policy RLS, un upload, une fonction d'IA, stocke des données personnelles |
 | `code-simplicity` | écrit, refactorise ou relit du code |
+| `data-state` | charge ou modifie des données, construit un panier, une recherche ou des filtres, conserve un état dans le navigateur, gère les erreurs réseau (Vue et Nuxt) |
 | `responsive` | écrit du CSS ou de la mise en page |
 | `web-performance` | crée une page publique, ajoute des images, une vidéo, des polices, un script tiers ou une dépendance lourde (Core Web Vitals) |
 | `performance-memory` | écrit une scène WebGL, une animation GSAP, du Canvas, Phaser ou WebAR, une liste longue, un chargement d'assets 3D |

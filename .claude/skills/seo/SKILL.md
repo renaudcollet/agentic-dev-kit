@@ -13,12 +13,14 @@ DOOH screens, installation kiosks, private apps, campaign pages reached only by 
 ## 1. Content in the server HTML
 - Indexable content (headings, text, links, product data, addresses) is in the HTML sent by the server: SSR or prerendering. Most AI crawlers do not run JavaScript.
 - Nuxt: keep SSR on. `ssr: false` only through `routeRules` for app areas not meant for search.
+- Vue without Nuxt: a client-only app serves an empty page to crawlers that do not run JavaScript. Prerender or server-render public pages; an app behind a login does not need it.
 - 3D, WebGL and WebAR scenes: inside `<ClientOnly>` within a server-rendered page that has its `h1`, a text description of the experience and the fallback. Never a page whose only content is a canvas.
 - Navigation through real links (`<NuxtLink>`, `<a href>`), never click handlers on other elements.
 - Check: fetch the page without JavaScript (`curl` or view source) and look for the main content.
 
 ## 2. Metadata per page
 - A unique `title` (about 60 characters) and `description` (about 155) per page, in the content language, describing that page. Nuxt: `useSeoMeta` (`title`, `description`, `ogTitle`, `ogDescription`, `ogImage` as an absolute URL).
+- Vue without Nuxt: `@unhead/vue` (`useSeoMeta`, `useHead`), rendered in the served HTML, not only after mount.
 - `lang` on `<html>`, one `h1` per page.
 - Canonical: an absolute URL built from a configured site URL (for example `runtimeConfig.public.siteUrl`), never from the request host or `localhost`, without tracking parameters. If no site URL is configured, say so instead of guessing one.
 - Multilingual: one crawlable URL per language, `hreflang` alternates with `x-default`, no automatic redirect based on `Accept-Language`. With `@nuxtjs/i18n`, check its current documentation for SEO settings.

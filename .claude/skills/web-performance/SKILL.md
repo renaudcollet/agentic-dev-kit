@@ -14,6 +14,7 @@ Animation cost, memory and 3D assets are in `performance-memory`. Deviations fol
 
 ## LCP
 - The LCP element (often the hero image or the main heading) is in the server HTML (SSR or prerender, see `seo`), never injected by JS nor a CSS `background-image` discovered late.
+- Vue without Nuxt: prerender public pages (`vite-ssg` for example) or set up Vite SSR. If the app stays client-only: page shell in `index.html`, `preconnect` to the API, data request started before the app mounts, small entry chunk.
 - LCP image: `fetchpriority="high"`, never `loading="lazy"`; `<link rel="preload" as="image">` (with `imagesrcset`) only if it is discovered late.
 - TTFB: CDN, prerender or cached SSR for pages that rarely change (Nuxt `routeRules`: `prerender`, `swr`, `isr`), 103 Early Hints when the host supports them.
 - Nothing render-blocking that is not critical: scripts `defer` or `type="module"`, critical CSS inline, `preconnect` only to the one or two third-party origins needed for the first view.
@@ -28,6 +29,7 @@ Animation cost, memory and 3D assets are in `performance-memory`. Deviations fol
 ## JavaScript and hydration
 - Dynamic `import()` for what the first render does not need; heavy libraries (Three.js, Phaser, WebAR engines, editors, charts) only on the pages that use them.
 - Nuxt: `Lazy` prefix for components not needed at first render, lazy hydration (`hydrate-on-visible`, `hydrate-on-idle`, `hydrate-on-interaction`) for server-rendered components that are not interactive right away.
+- Vue without Nuxt: routes loaded with `() => import()`, `defineAsyncComponent` for heavy components; with SSR, its `hydrate` option (`hydrateOnVisible`, `hydrateOnIdle`, `hydrateOnInteraction`, Vue 3.5+).
 - When the bundle grows, analyse it (`nuxi analyze`, `rollup-plugin-visualizer`): replace heavy dependencies (`moment`, whole `lodash`), modern browser targets without needless polyfills.
 - Third-party scripts (tag manager, analytics, chat, A/B testing): after consent, then on interaction or idle (`@nuxt/scripts` triggers), never synchronous in `<head>`. Partytown only after checking the tool still works (known issues with GTM). Each third party is a cost to justify.
 
