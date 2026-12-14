@@ -18,7 +18,7 @@ It does **not** hold tool configuration files (ESLint, tsconfig, CI workflows): 
 ### Skills applied while working
 | Skill | Triggers when the agent... |
 |---|---|
-| `accessibility` | writes or edits an interactive element, a form, a modal |
+| `accessibility` | writes or edits an interactive element, a form, a modal, audits a page (WCAG, RGAA) |
 | `security-frontend` | renders external content, handles client-side auth, adds a dependency |
 | `security-backend` | writes an API route, a query, an RLS policy, an upload, an AI feature, stores personal data |
 | `code-simplicity` | writes, refactors or reviews code |
@@ -44,6 +44,7 @@ Manual skills never trigger on their own.
 |---|---|---|
 | `reviewer` | independent read-only review on every axis before a commit or PR, checking that the change does what was asked (including e2e coverage of changed critical journeys) and any weakened quality bar (suppressions, skipped tests, lowered thresholds), with a proposed commit message | `opus` |
 | `perf-profiler` | in-browser measurements (Core Web Vitals, Lighthouse, traces, heap, fps, draw calls), leak hunting, quantified diagnosis | `opus` |
+| `a11y-auditor` | accessibility audit of whole pages in a browser (axe, keyboard, accessibility tree, reflow, contrasts), lists the checks left to a human | `opus` |
 | `e2e-runner` | runs e2e tests, diagnoses failures, keeps logs out of the conversation | `sonnet` |
 
 Subagents diagnose; the main agent fixes, after the developer's approval.
@@ -106,8 +107,8 @@ Do not set the `CLAUDE_CODE_SUBAGENT_MODEL` environment variable: it would overr
 ## MCP servers
 
 `mcp/.mcp.json` is a sample configuration to copy to a project's root:
-- **Playwright**: responsive screenshots for the `reviewer`;
-- **Chrome DevTools**: Lighthouse, performance traces and heap snapshots for the `perf-profiler`;
+- **Playwright**: responsive screenshots for the `reviewer`, keyboard walk and accessibility tree for the `a11y-auditor`;
+- **Chrome DevTools**: Lighthouse, performance traces and heap snapshots for the `perf-profiler` (and the `a11y-auditor`);
 - **Context7**: up-to-date library documentation, used by `project-setup`.
 
 On Windows, if `npx` is not found, replace `"command": "npx"` with `"command": "cmd"` and prefix the arguments with `"/c", "npx"`. Check each server's documentation, as the commands change over time.

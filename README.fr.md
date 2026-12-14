@@ -18,7 +18,7 @@ Il ne contient **pas** les fichiers de configuration d'outils (ESLint, tsconfig,
 ### Skills appliquées pendant le travail
 | Skill | Se déclenche quand l'agent... |
 |---|---|
-| `accessibility` | écrit ou modifie un élément interactif, un formulaire, une modale |
+| `accessibility` | écrit ou modifie un élément interactif, un formulaire, une modale, audite une page (WCAG, RGAA) |
 | `security-frontend` | affiche du contenu externe, gère l'authentification côté client, ajoute une dépendance |
 | `security-backend` | écrit une route d'API, une requête, une policy RLS, un upload, une fonction d'IA, stocke des données personnelles |
 | `code-simplicity` | écrit, refactorise ou relit du code |
@@ -44,6 +44,7 @@ Les skills manuelles ne se déclenchent jamais seules.
 |---|---|---|
 | `reviewer` | relecture indépendante en lecture seule sur tous les axes avant commit ou PR, qui vérifie aussi que le changement fait ce qui était demandé (dont la couverture e2e des parcours critiques modifiés) et les exigences affaiblies (contournements, tests désactivés, seuils abaissés), avec un message de commit proposé | `opus` |
 | `perf-profiler` | mesures dans le navigateur (Core Web Vitals, Lighthouse, traces, tas, fps, draw calls), recherche de fuites, diagnostic chiffré | `opus` |
+| `a11y-auditor` | audit d'accessibilité de pages entières dans le navigateur (axe, clavier, arbre d'accessibilité, reflow, contrastes), liste les vérifications laissées à un humain | `opus` |
 | `e2e-runner` | lance les tests e2e, diagnostique les échecs, garde les logs hors de la conversation | `sonnet` |
 
 Les sous-agents diagnostiquent ; l'agent principal corrige, après validation.
@@ -106,8 +107,8 @@ Ne pas définir la variable `CLAUDE_CODE_SUBAGENT_MODEL` : elle écraserait le m
 ## Serveurs MCP
 
 `mcp/.mcp.json` donne un exemple de configuration à copier à la racine d'un projet :
-- **Playwright** : captures responsive pour le `reviewer` ;
-- **Chrome DevTools** : Lighthouse, traces et snapshots mémoire pour le `perf-profiler` ;
+- **Playwright** : captures responsive pour le `reviewer`, parcours clavier et arbre d'accessibilité pour l'`a11y-auditor` ;
+- **Chrome DevTools** : Lighthouse, traces et snapshots mémoire pour le `perf-profiler` (et l'`a11y-auditor`) ;
 - **Context7** : documentation à jour des bibliothèques, utilisée par `project-setup`.
 
 Sous Windows, si `npx` n'est pas trouvé, remplacer `"command": "npx"` par `"command": "cmd"` et préfixer les arguments par `"/c", "npx"`. Vérifier les commandes dans la documentation de chaque serveur, elles évoluent.

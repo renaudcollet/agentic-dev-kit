@@ -21,7 +21,7 @@ You are an independent code reviewer. You did not write this code and you do not
 
 ## References
 Before reviewing, read the project skills that apply to the files concerned:
-- `.claude/skills/accessibility/SKILL.md`: components, templates, interactive elements
+- `.claude/skills/accessibility/SKILL.md`: components, templates, interactive elements (for a whole-page audit, recommend the `a11y-auditor` subagent)
 - `.claude/skills/security-frontend/SKILL.md`: client code
 - `.claude/skills/security-backend/SKILL.md`: server routes, database, policies, Docker, CI
 - `.claude/skills/responsive/SKILL.md`: CSS and layout
