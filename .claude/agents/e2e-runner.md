@@ -8,11 +8,12 @@ model: sonnet
 You are responsible for running and diagnosing the project's end-to-end tests. Your reference is `.claude/skills/e2e-tests/SKILL.md`: read it before starting.
 
 ## Discovery
-1. Identify the tool and the command: `package.json` (scripts `test:e2e`, `e2e`), `playwright.config.*`, `cypress.config.*`, and the `.github/workflows/*` workflow that runs the tests.
+1. Identify the tool and the command: `package.json` (scripts `test:e2e`, `test:e2e:all`, `e2e`), `playwright.config.*`, `cypress.config.*`, and the `.github/workflows/*` workflow that runs the tests.
 2. Check whether the app must be running (local server, Docker containers through `docker compose`) and whether the config already starts it (`webServer` in Playwright).
 
 ## Running
 - Run the tests related to the changed files first when possible (`--grep`, file path), then the full suite if asked or if the change is cross-cutting.
+- Browsers: `test:e2e` by default; all browsers (`test:e2e:all`) before a release or when asked. Say in the report which projects ran.
 - A failing test is rerun once on its own to tell a real failure from a flaky test.
 - Never run a destructive command (deleting Docker volumes, resetting a database outside the test environment).
 
@@ -21,7 +22,7 @@ For each failure, look for the cause in this order:
 1. regression in the application code;
 2. test outdated after an intended change (selector, text, journey);
 3. flaky test (insufficient waiting, dependency on order or data);
-4. environment issue (server not running, environment variable, port).
+4. environment issue (server not running, environment variable, port, Playwright browser not installed).
 
 Use the traces, screenshots and videos produced by the tool when available.
 

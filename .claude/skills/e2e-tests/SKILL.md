@@ -1,6 +1,6 @@
 ---
 name: e2e-tests
-description: Conventions for writing and maintaining end-to-end tests (Playwright by default): what to test, selectors, data, authentication, stability, automated accessibility checks, running in GitHub Actions and Docker. Apply when creating or changing a user journey (form, checkout, authentication, navigation), writing or fixing an e2e test, or configuring test CI.
+description: Conventions for writing and maintaining end-to-end tests (Playwright by default): what to test, selectors, data, authentication, stability, automated accessibility checks, which browsers to run and when, running in GitHub Actions and Docker. Apply when creating or changing a user journey (form, checkout, authentication, navigation), writing or fixing an e2e test, or configuring test CI.
 ---
 
 # End-to-end tests
@@ -45,14 +45,29 @@ Never a CSS selector tied to style or structure (`.btn-primary`, `div > span:nth
 ## Useful assertions beyond the journey
 - No unexpected console errors: listen to `page.on("console")` and `page.on("pageerror")` on critical journeys.
 - Automated accessibility with `@axe-core/playwright` on key pages (does not replace manual keyboard checks).
-- Responsive: Playwright mobile projects (`devices["iPhone 13"]`, `devices["Pixel 7"]`) for critical journeys.
+- Responsive: critical journeys also run on the mobile projects (see "Browsers").
 - Visual regression (`toHaveScreenshot`) only on stable areas, never on an animated canvas.
+
+## Browsers
+Declare every project in `playwright.config` and choose at run time with `--project`, rather than commenting projects out:
+
+| When | Projects | Script |
+|---|---|---|
+| Local development, every pull request | Chromium and a mobile Chromium (`devices["Pixel 7"]`) | `test:e2e` |
+| Main branch or nightly, and before a release | all, with Firefox, WebKit and a mobile WebKit (`devices["iPhone 13"]`) | `test:e2e:all` |
+
+- `test:e2e`: `playwright test --project=chromium --project="Mobile Chrome"` (the project names of the config). `test:e2e:all`: `playwright test`.
+- iPhone and iPad profiles run on WebKit: they need that browser installed.
+- Bug specific to one browser: reproduce it with that project alone (`--project=webkit`).
+- Playwright's WebKit is close to Safari, not identical: camera, WebAR, video and payment sheets are also checked on a real iPhone.
+- "Executable doesn't exist" means a missing browser, not a failing test: `playwright install firefox webkit`, to run again after a Playwright update.
 
 ## Configuration and CI
 - `webServer` in `playwright.config` to start the app, or `docker compose up` in CI.
 - In CI: `retries: 2`, `trace: "on-first-retry"`, `screenshot: "only-on-failure"`, `video: "retain-on-failure"`.
-- GitHub Actions: HTML report and traces uploaded as artifacts on failure, browsers cached, sharding (`--shard`) when the suite grows long.
-- A `test:e2e` script in `package.json`, usable identically locally and in CI.
+- GitHub Actions: HTML report and traces uploaded as artifacts on failure, sharding (`--shard`) when the suite grows long.
+- Install only the browsers the job runs (`playwright install --with-deps chromium` on pull requests). Do not cache them: Playwright advises against it, restoring the cache takes about as long as the download.
+- `test:e2e` and `test:e2e:all` scripts in `package.json`, usable identically locally and in CI.
 
 ## After writing
 Run the test at least twice to check it is stable (the `e2e-runner` subagent can do this), and make it fail on purpose once (by breaking the assertion) to check it actually tests something.

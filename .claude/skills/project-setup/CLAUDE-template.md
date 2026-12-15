@@ -22,7 +22,7 @@
 - Lint: `<npm run lint>` / fix: `<npm run lint:fix>`
 - Typecheck: `<npm run typecheck>`
 - Unit tests: `<npm run test>`
-- E2E tests: `<npm run test:e2e>`
+- E2E tests: `<npm run test:e2e>` (Chromium and mobile) / all browsers, before a release: `<npm run test:e2e:all>`
 - Docker: `<docker compose up -d>`
 
 ## Critical journeys (e2e test required)

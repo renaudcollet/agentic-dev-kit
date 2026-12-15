@@ -24,6 +24,7 @@
 - `CLAUDE-template.md`: rule to use the Serena tools (symbol navigation, targeted edits) rather than reading whole files, kept by `project-setup` only where Serena is used. README: how to install Serena.
 - `.claude/README.md`, copied into projects by `sync.ps1`: origin of the kit with a link to its repository, how to use it, how to change a file, license notice. `project-setup` links to it from the project README.
 - `sync.ps1` and `reset-work.mjs`: the personal `.claude/settings.local.json` is no longer copied. `reset-work.mjs` also excludes `eval-grader` again (missing `.md` extension).
+- `e2e-tests`: which browsers to run and when (`test:e2e` on Chromium and mobile for development and pull requests, `test:e2e:all` on every browser for the main branch or nightly and before a release); CI installs only the browsers it runs and no longer caches them, as Playwright advises. `project-setup`, `CLAUDE-template.md` and `e2e-runner` follow.
 
 ## 2026-11-16: initial release
 - Skills: `accessibility`, `security-frontend`, `security-backend`, `code-simplicity`, `responsive`, `performance-memory`, `e2e-tests`, `conventional-commits`.

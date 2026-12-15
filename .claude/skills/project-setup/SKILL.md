@@ -65,11 +65,12 @@ Every project with a `package.json` pins its Node version, so that the developer
 - Write a first real test on an existing function of the project, not an empty `1 + 1` test.
 - Scripts: `test` (single run, for CI) and `test:watch`.
 - Coverage available (`test:coverage`) with no blocking threshold at first.
+- Playwright already there (scaffolds such as `create-vue` run three browsers on every run) or requested: `test:e2e` and `test:e2e:all` scripts and projects from the "Browsers" section of the `e2e-tests` skill.
 
 ## 7. GitHub Actions CI (if approved in step 2)
 File `.github/workflows/ci.yml`:
 - Triggers: `push` and `pull_request`.
-- Jobs: install (`npm ci` or equivalent, with cache), `lint`, `typecheck`, `test`. Add the e2e job if requested, following the `e2e-tests` skill.
+- Jobs: install (`npm ci` or equivalent, with cache), `lint`, `typecheck`, `test`. Add the e2e job if requested, following the `e2e-tests` skill ("Browsers": Chromium and mobile on pull requests, all browsers on the main branch or nightly).
 - `permissions: contents: read`, actions pinned to a major version, `concurrency` to cancel outdated runs on the same branch.
 - Node version read from the file that pins it (step 3) with `node-version-file`, never written in the workflow.
 - Laravel: PHP job with `composer install`, Pint in test mode, PHPStan, Pest.
