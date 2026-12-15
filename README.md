@@ -118,6 +118,13 @@ Do not set `CLAUDE_CODE_SUBAGENT_MODEL_FORCE`: the models chosen for each subage
 - **Chrome DevTools**: Lighthouse, performance traces and heap snapshots for the `perf-profiler` (and the `a11y-auditor`);
 - **Context7**: up-to-date library documentation, used by `project-setup`.
 
+**Serena** (symbol-level code navigation and editing, so the agent does not read whole files) is not in this file: it is installed once per machine, for all projects. `project-setup` adds the rule to use it to the project `CLAUDE.md`.
+
+```shell
+uv tool install -p 3.13 serena-agent
+claude mcp add --scope user serena -- serena start-mcp-server --context claude-code --project-from-cwd
+```
+
 On Windows, if `npx` is not found, replace `"command": "npx"` with `"command": "cmd"` and prefix the arguments with `"/c", "npx"`. Check each server's documentation, as the commands change over time.
 
 If the Playwright MCP tool names differ, adjust the `tools:` line in `.claude/agents/reviewer.md`.

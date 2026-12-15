@@ -13,6 +13,7 @@ Goal: a project has, from the start, linting, strict typing, unit tests, optiona
 - Package manager: `package-lock.json`, `pnpm-lock.yaml` or `yarn.lock`. Use the project's one.
 - Node version: `.nvmrc`, `.node-version`, `mise.toml`, or `devEngines.runtime`, `volta` and `engines` in `package.json`; version manager installed on the machine (`mise`, `fnm`, `nvm`, `volta`).
 - What already exists: ESLint/Prettier config, `tsconfig.json`, tests, `.github/workflows/`, `README.md`, `CLAUDE.md`, Git hooks, commitlint, error monitoring.
+- Whether the Serena MCP server (symbol-level code navigation and editing) is available in the session.
 - Present a short summary: what is in place, what is missing, what will be proposed.
 
 ## 2. Questions (once, grouped)
@@ -96,7 +97,7 @@ Create `README.md` at the root, or add what is missing to the existing one witho
 Write only what can be checked in the project or was said by the developer. No empty section, no planned feature presented as done; list what remains to be filled in (features, deployment) in the final summary.
 
 ## 11. Project CLAUDE.md
-Create or complete `CLAUDE.md` at the root from this skill's `CLAUDE-template.md`. Fill in the project's real commands, the "Languages" and "Critical journeys" sections with the answers from step 2, remove irrelevant sections. If a CLAUDE.md exists, add only what is missing.
+Create or complete `CLAUDE.md` at the root from this skill's `CLAUDE-template.md`. Fill in the project's real commands, the "Languages" and "Critical journeys" sections with the answers from step 2, remove irrelevant sections. Keep the Serena rule only if Serena is available in the session or the developer plans to use it. If a CLAUDE.md exists, add only what is missing.
 
 ## 12. Final check
 - Run `lint`, `typecheck` and `test`: everything must pass, or remaining issues must be listed. The README commands exist and work. `node -v` in the project gives the pinned version.

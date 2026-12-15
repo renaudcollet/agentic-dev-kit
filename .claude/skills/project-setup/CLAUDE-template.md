@@ -38,6 +38,7 @@
 - Do not add a dependency without saying so.
 - Architecture decisions are recorded in `docs/decisions/`: read the related ones before changing the architecture, and flag any change that contradicts one.
 - When a specific library API or config format matters, check the current documentation (Context7 if available) instead of relying on memory.
+- Use the Serena tools (symbol navigation, references, targeted edits) rather than reading whole files. Without Serena, search first, then read only the relevant parts.
 - Commit messages follow Conventional Commits (`conventional-commits` skill). Do not commit without approval.
 
 ## Project conventions

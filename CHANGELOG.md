@@ -21,6 +21,7 @@
 - README: how to run a subagent on another model (one run, one project, the kit); corrected the note on `CLAUDE_CODE_SUBAGENT_MODEL`, which no longer overrides the `model:` field on its own.
 - `project-setup`: asks about error monitoring in production and sets it up if approved (production only, private source maps, no personal data in reports); creates or completes the project README (overview, getting started, architecture, production).
 - `project-setup`: checks that the project pins its Node version (`.nvmrc` by default, a `volta` field only where Volta is already used, since it is no longer maintained) and that the CI reads it from there; pnpm version in `packageManager`.
+- `CLAUDE-template.md`: rule to use the Serena tools (symbol navigation, targeted edits) rather than reading whole files, kept by `project-setup` only where Serena is used. README: how to install Serena.
 
 ## 2026-11-16: initial release
 - Skills: `accessibility`, `security-frontend`, `security-backend`, `code-simplicity`, `responsive`, `performance-memory`, `e2e-tests`, `conventional-commits`.
