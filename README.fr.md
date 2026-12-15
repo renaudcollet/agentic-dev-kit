@@ -96,6 +96,7 @@ Le script :
 - **ne remplace jamais un fichier adapté localement** (il le signale ; `-Force` pour l'écraser quand même) ;
 - ignore les chemins listés dans `.claude/.kit-ignore` du projet (un chemin par ligne, par exemple `skills/responsive`) ;
 - note la version synchronisée dans `.claude/.kit-sync.json`, avec une empreinte (hash) de chaque fichier copié. À la synchronisation suivante, un fichier qui ne correspond plus à son empreinte a été adapté dans le projet et il est conservé. Les fins de ligne sont ignorées : une copie en CRLF (Git avec `core.autocrlf=true`) n'est pas prise pour une adaptation. Committer ce fichier avec `.claude/` et ne pas le modifier à la main : sans lui, tout fichier qui diffère du kit est considéré comme adapté et n'est plus mis à jour sans `-Force`.
+- copie aussi `.claude/README.md` : il indique à la personne qui ouvre le projet d'où vient le kit, comment modifier un fichier et sous quelle licence.
 
 **Nouveau projet** : le dossier cible doit déjà exister. Créer d'abord le projet (par exemple `pnpm create nuxt mon-projet`), lancer `sync.ps1` dessus, puis `/project-setup` dans Claude Code pour mettre en place le lint, les tests unitaires, la CI et le `CLAUDE.md` du projet.
 
