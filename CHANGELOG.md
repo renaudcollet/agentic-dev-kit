@@ -23,6 +23,7 @@
 - `project-setup`: checks that the project pins its Node version (`.nvmrc` by default, a `volta` field only where Volta is already used, since it is no longer maintained) and that the CI reads it from there; pnpm version in `packageManager`.
 - `CLAUDE-template.md`: rule to use the Serena tools (symbol navigation, targeted edits) rather than reading whole files, kept by `project-setup` only where Serena is used. README: how to install Serena.
 - `.claude/README.md`, copied into projects by `sync.ps1`: origin of the kit with a link to its repository, how to change a file, license notice.
+- `sync.ps1` and `reset-work.mjs`: the personal `.claude/settings.local.json` is no longer copied. `reset-work.mjs` also excludes `eval-grader` again (missing `.md` extension).
 
 ## 2026-11-16: initial release
 - Skills: `accessibility`, `security-frontend`, `security-backend`, `code-simplicity`, `responsive`, `performance-memory`, `e2e-tests`, `conventional-commits`.

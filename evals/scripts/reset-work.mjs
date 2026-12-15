@@ -20,8 +20,8 @@ const repoRoot = resolve(evalsDir, '..')
 const fixtureDir = join(evalsDir, 'fixture')
 const workDir = join(evalsDir, 'work')
 
-// Kit files that are only used to run evaluations, never copied into a project.
-const KIT_INTERNAL = ['skills/run-evals', 'agents/eval-grader']
+// Never copied into a project: files used only to run evaluations, and personal Claude Code settings.
+const KIT_INTERNAL = ['skills/run-evals', 'agents/eval-grader.md', 'settings.local.json']
 const FIXTURE_SKIP = new Set(['node_modules', '.nuxt', '.output', '.data', 'test-results', 'playwright-report'])
 
 function arg(name, fallback) {
