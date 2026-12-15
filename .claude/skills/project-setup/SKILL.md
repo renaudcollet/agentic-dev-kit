@@ -91,7 +91,7 @@ File `.github/workflows/ci.yml`:
 Create `README.md` at the root, or add what is missing to the existing one without rewriting it, in the documentation language from step 2. A scaffold's default README is replaced.
 - **Overview**: what the project does, in one or two sentences.
 - **Getting started**: Node version and the file that pins it, install, run, test and build commands, environment variables (names and purpose, never values; `.env.example` if there are any).
-- **Architecture**: main folders, rendering mode, link to `docs/decisions/` if it exists.
+- **Architecture**: main folders, rendering mode, link to `docs/decisions/` if it exists, one line on `.claude/` linking to `.claude/README.md` if that file exists and is not ignored by Git (otherwise the link would be dead).
 - **Production**: hosting, deployment, caching, error monitoring, known limits.
 
 Write only what can be checked in the project or was said by the developer. No empty section, no planned feature presented as done; list what remains to be filled in (features, deployment) in the final summary.

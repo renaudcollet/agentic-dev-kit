@@ -7,10 +7,19 @@ The kit is generic: some skills cover technologies this project may not use. Pro
 ## Contents
 
 - `agents/`: subagents for independent checks (review, accessibility, performance, e2e tests).
-- `skills/`: conventions loaded when a task calls for them. A few only run on demand, such as `/project-setup`.
+- `skills/`: conventions loaded when a task calls for them.
 - `.kit-sync.json`: the kit version copied here, with a hash of each file. Do not edit it by hand.
 
 The kit's README describes each skill and agent.
+
+## Using it
+
+Open the project in Claude Code and work as usual: the relevant skills load on their own. The rest is on request:
+
+- **Before a commit**: ask "run the `reviewer` on my changes".
+- **Before a release**: ask for the `a11y-auditor` or the `perf-profiler` on the key pages.
+- **For a technical choice**: `/decision <subject>` compares the options and records the decision.
+- **If linting, tests or CI are missing**: `/project-setup` adds them step by step.
 
 ## Changing a file
 

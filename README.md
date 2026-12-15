@@ -96,7 +96,7 @@ The script:
 - **never overwrites a locally adapted file** (it reports it; use `-Force` to overwrite anyway);
 - skips paths listed in the project's `.claude/.kit-ignore` (one path per line, e.g. `skills/responsive`);
 - records the synced version in `.claude/.kit-sync.json`, with a hash of each copied file. On the next sync, a file that no longer matches its hash was adapted in the project and is kept. Line endings are ignored: a CRLF checkout (Git with `core.autocrlf=true`) is not mistaken for an adaptation. Commit this file with `.claude/` and do not edit it by hand: without it, every file that differs from the kit is treated as adapted and no longer updated without `-Force`.
-- copies `.claude/README.md` with the rest: it tells whoever opens the project where the kit comes from, how to change a file and under which license.
+- copies `.claude/README.md` with the rest: it tells whoever opens the project where the kit comes from, how to use it, how to change a file and under which license.
 
 **New project**: the target folder must already exist. Create the project first (for example `pnpm create nuxt my-project`), run `sync.ps1` on it, then run `/project-setup` in Claude Code to add linting, unit tests, CI and the project `CLAUDE.md`.
 
