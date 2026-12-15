@@ -37,6 +37,7 @@
 - Any user journey created or changed is covered by an e2e test (`e2e-tests` skill). For the critical journeys above, the test is mandatory and is added or updated in the same change, even when the request does not mention tests.
 - Do not add a dependency without saying so.
 - Architecture decisions are recorded in `docs/decisions/`: read the related ones before changing the architecture, and flag any change that contradicts one.
+- Work that will take several sessions: offer a plan before coding (`plan-work` skill). If `docs/plan.md` exists, read it before starting; "continue" means its next step. Before a delicate step, show the approach and wait for approval. A step is done when its criteria are met, the checks pass and the work is committed: tick it in that commit, once approved.
 - When a specific library API or config format matters, check the current documentation (Context7 if available) instead of relying on memory.
 - Use the Serena tools (symbol navigation, references, targeted edits) rather than reading whole files. Without Serena, search first, then read only the relevant parts.
 - Commit messages follow Conventional Commits (`conventional-commits` skill). Do not commit without approval.

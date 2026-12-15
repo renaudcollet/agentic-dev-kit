@@ -18,6 +18,7 @@ Open the project in Claude Code and work as usual: the relevant skills load on t
 
 - **Before a commit**: ask "run the `reviewer` on my changes".
 - **Before a release**: ask for the `a11y-auditor` or the `perf-profiler` on the key pages.
+- **For work that spans several sessions**: Claude offers a plan and tracks it in `docs/plan.md`. To resume, say "continue".
 - **For a technical choice**: `/decision <subject>` compares the options and records the decision.
 - **If linting, tests or CI are missing**: `/project-setup` adds them step by step.
 

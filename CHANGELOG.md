@@ -25,6 +25,7 @@
 - `.claude/README.md`, copied into projects by `sync.ps1`: origin of the kit with a link to its repository, how to use it, how to change a file, license notice. `project-setup` links to it from the project README.
 - `sync.ps1` and `reset-work.mjs`: the personal `.claude/settings.local.json` is no longer copied. `reset-work.mjs` also excludes `eval-grader` again (missing `.md` extension).
 - `e2e-tests`: which browsers to run and when (`test:e2e` on Chromium and mobile for development and pull requests, `test:e2e:all` on every browser for the main branch or nightly and before a release); CI installs only the browsers it runs and no longer caches them, as Playwright advises. `project-setup`, `CLAUDE-template.md` and `e2e-runner` follow.
+- Skill `plan-work`: offers a plan when work will span several sessions, splits it into deliverable steps with acceptance criteria and tests, and tracks progress in `docs/plan.md`; "continue" resumes at the next step. Not a manual skill, so there is no command to remember. `CLAUDE-template.md` gains the matching rule.
 
 ## 2026-11-16: initial release
 - Skills: `accessibility`, `security-frontend`, `security-backend`, `code-simplicity`, `responsive`, `performance-memory`, `e2e-tests`, `conventional-commits`.

@@ -28,6 +28,7 @@ Il ne contient **pas** les fichiers de configuration d'outils (ESLint, tsconfig,
 | `performance-memory` | écrit une scène WebGL, une animation GSAP, du Canvas, Phaser ou WebAR, une liste longue, un chargement d'assets 3D |
 | `e2e-tests` | crée ou modifie un parcours utilisateur, écrit un test e2e, configure la CI des tests |
 | `seo` | crée une page ou une route publique, règle les métadonnées ou le mode de rendu, construit des pages d'établissement ou un store locator |
+| `plan-work` | commence un projet ou une fonctionnalité sur plusieurs sessions : propose un plan, écrit `docs/plan.md` après accord (étapes, critères, tests), puis le suit quand on lui dit de continuer |
 | `conventional-commits` | rédige un message de commit, découpe des changements en commits, nomme une branche |
 
 Les skills n'ont pas de modèle imposé : elles utilisent celui de la session.

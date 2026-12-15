@@ -28,6 +28,7 @@ It does **not** hold tool configuration files (ESLint, tsconfig, CI workflows): 
 | `performance-memory` | writes a WebGL scene, a GSAP animation, Canvas, Phaser or WebAR code, a long list, 3D asset loading |
 | `e2e-tests` | creates or edits a user journey, writes an e2e test, configures test CI |
 | `seo` | creates a public page or route, sets metadata or the rendering mode, builds location pages or a store locator |
+| `plan-work` | starts a project or a feature that spans several sessions: offers a plan, writes `docs/plan.md` once approved (steps, criteria, tests), then follows it when asked to continue |
 | `conventional-commits` | writes a commit message, splits changes into commits, names a branch |
 
 Skills have no fixed model: they use the session's model.
